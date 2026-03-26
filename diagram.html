@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Drawflow Diagram</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/drawflow/dist/drawflow.min.css" />
+    <style>
+        body {
+          margin: 0;
+          font-family: sans-serif;
+          background-color: #f9f9f9;
+        }
+
+        h1 {
+          text-align: center;
+          margin: 1rem;
+        }
+
+        #drawflow {
+          width: 100%;
+          height: 600px;
+          border: 2px solid #ccc;
+          margin: auto;
+        }
+    </style>
+</head>
+<body>
+
+<h1>📊 Pengembangan Visi dan Strategi</h1>
+<div id="drawflow" class="drawflow"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/drawflow/dist/drawflow.min.js"></script>
+<script>
+    const editor = new Drawflow(document.getElementById("drawflow"));
+    editor.reroute = true;
+    editor.rerouteCurved = false;
+    editor.start();
+
+    // Add a simple node
+    editor.addNode("Proses 1", 1, 1, 100, 100, "text", {}, "Merumuskan Posisi Perusahaan");
+
+    // Add another node and connect
+    editor.addNode("Proses 2", 1, 1, 400, 100, "text", {}, "Menyusun RJPP");
+
+    // Connect node 1 to node 2
+    editor.addConnection(1, 2, "output_1", "input_1");
+
+    // Add click event (optional)
+    editor.on('nodeSelected', function(id) {
+      const name = editor.getNodeFromId(id).name;
+      alert("You clicked on: " + name);
+    });
+</script>
+
+</body>
+</html>
